@@ -20,6 +20,8 @@ router.post('/login', (req, res) => {
 
   return res.json({
     token: 'demo-token',
+    expiresIn: 1800,
+    issuedAt: new Date().toISOString(),
     user: {
       id: user.id,
       username: user.username,
