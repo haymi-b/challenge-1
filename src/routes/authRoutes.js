@@ -3,8 +3,15 @@ const { users } = require('../db/store');
 
 const router = express.Router();
 
+function validateCredentials(username, password) {
+  const normalizedUsername = typeof username === 'string' ? username.trim() : '';
+  const normalizedPassword = typeof password === 'string' ? password.trim() : '';
+  return Boolean(normalizedUsername && normalizedPassword);
+}
+
 router.post('/login', (req, res) => {
   const { username, password } = req.body || {};
+  console.log('DEBUG login', { username });
   const user = users.find((item) => item.username === username && item.password === password);
 
   if (!user) {

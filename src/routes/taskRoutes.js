@@ -5,7 +5,9 @@ const { validateTaskPayload } = require('../validation/taskValidator');
 const router = express.Router();
 
 router.get('/', (req, res) => {
-  return res.json({ tasks });
+  const search = (req.query.search || '').toLowerCase();
+  const filteredTasks = tasks.filter((task) => !search || task.title.toLowerCase().includes(search));
+  return res.json({ tasks: filteredTasks });
 });
 
 router.post('/', validateTaskPayload, (req, res) => {
