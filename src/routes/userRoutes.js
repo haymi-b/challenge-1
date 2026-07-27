@@ -9,7 +9,8 @@ router.get('/me', (req, res) => {
     return res.status(404).json({ error: 'User not found' });
   }
 
-  return res.json({ user });
+  const assignedTasks = tasks.filter((task) => task.assigneeId === user.id);
+  return res.json({ user: { ...user, taskCount: assignedTasks.length, assignedTaskTitles: assignedTasks.map((task) => task.title) } });
 });
 
 router.get('/', (req, res) => {
